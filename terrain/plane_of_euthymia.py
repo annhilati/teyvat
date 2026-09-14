@@ -1,11 +1,11 @@
 from rhombus import *
-when = conditional.when
+from rhombus.std.math import sqrt
 
 n = Noise(-5, amplitudes=[1.0])
 
 hills_heightmap = noise(n, y_scale=0)
 
-radius = lambda: emath.sqrt(coords.x()**2 + coords.z()**2, iterations=1)
+radius = lambda: sqrt(coords.x()**2 + coords.z()**2)
 
 heightmap = when(radius()).atmost(200).then(-0.2).otherwise(hills_heightmap)
 
