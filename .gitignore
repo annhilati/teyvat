@@ -1,7 +1,8 @@
-/.beet_cache
-/*data_pack
-__pycache__
+# Development
 .env
-
 *.log*
-Teyvat
+
+# Build & Packaging
+build
+.beet_cache
+__pycache__

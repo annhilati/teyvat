@@ -7,7 +7,7 @@ continent_rarity_filter = noise(continents_rarity_noise, 1, 0)
 
 
 
-OUT = range_choice(input=continent_rarity_filter, min_inclusive=0, max_exclusive=10, when_in_range=noise(continents_noise, 1, 0), when_out_of_range=continent_rarity_filter)
+OUT = noise(continents_noise, 1, 0) if 0 <= continent_rarity_filter < 10 else continent_rarity_filter
     # Maybe when_out_of_range should be something else because it is more than a filter then
 
 

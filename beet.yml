@@ -1,9 +1,2 @@
-data_pack:
-  name: Teyvat
-  load:
-    - pack
-output: .
-require:
-  - beet.contrib.worldgen
 pipeline:
-  - plugin
+  - build
