@@ -17,6 +17,8 @@ from beet.contrib.worldgen import (
     DimensionType
 )
 
+from terrain import build_terrain
+
 
 ROOT = Path(__file__).parent
 BUILD = ROOT / "build"
@@ -40,6 +42,7 @@ def beet_default(ctx: Context):
     ], extend_extra={"LICENSE": TextFile})
     Teyvat.name = "Teyvat"
 
+    build_terrain(Teyvat)
 
     if BUILD.exists():
         shutil.rmtree(BUILD)

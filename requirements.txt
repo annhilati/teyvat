@@ -1,2 +1,3 @@
+rhombus==0.1.0
 beet>=0.122
 pyyaml
