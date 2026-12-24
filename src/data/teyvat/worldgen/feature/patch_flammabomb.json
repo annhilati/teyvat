@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:random_patch",
+    "feature": "teyvat:flammabomb",
+    "xz_spread": 15,
+    "tries": 18
+}

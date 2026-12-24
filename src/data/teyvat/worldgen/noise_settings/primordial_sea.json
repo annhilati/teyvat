@@ -1,27 +1,12 @@
 {
-    "aquifers_enabled": false,
-    "default_block": {
-        "Name": "minecraft:barrier",
-        "Properties": {
-            "waterlogged": "true"
-        }
-    },
-    "default_fluid": {
-        "Name": "minecraft:water",
-        "Properties": {
-            "level": "0"
-        }
-    },
-    "ore_veins_enabled": false,
+    "default_fluid": "minecraft:water",
     "sea_level": 64,
     "spawn_target": [],
     "disable_mob_generation": false,
     "legacy_random_source": false,
     "noise": {
         "height": 160,
-        "min_y": -64,
-        "size_horizontal": 1,
-        "size_vertical": 4
+        "min_y": -64
     },
     "noise_router": {
         "final_density": "teyvat:primordial_sea_final_destiny",
@@ -31,16 +16,9 @@
         "erosion": 0,
         "depth": 0,
         "ridges": 0,
-        "barrier": 0,
-        "fluid_level_floodedness": 0,
-        "fluid_level_spread": 0,
-        "lava": 0,
-        "preliminary_surface_level": 0,
-        "vein_gap": 0,
-        "vein_ridged": 0,
-        "vein_toggle": 0
+        "chunk_surface_level": 0
     },
-    "surface_rule": {
+    "material_rule": {
         "type": "sequence",
         "sequence": [
             {
@@ -58,7 +36,16 @@
                 "then_run": {
                     "type": "minecraft:block",
                     "result_state": {
-                        "Name": "minecraft:end_portal"
+                        "id": "minecraft:end_portal"
+                    }
+                }
+            },
+            {
+                "type": "minecraft:block",
+                "result_state": {
+                    "id": "barrier",
+                    "properties": {
+                        "waterlogged": "true"
                     }
                 }
             }

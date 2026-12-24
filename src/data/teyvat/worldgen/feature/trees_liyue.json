@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:random_selector",
+    "default": "teyvat:sandbearer",
+    "features": [
+        {
+            "chance": 0.12,
+            "feature": "teyvat:sandbearer"
+        },
+        {
+            "chance": 0.35,
+            "feature": "teyvat:sandbearer"
+        }
+    ]
+}

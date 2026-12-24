@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:random_patch",
+    "feature": {
+        "feature": {
+            "type": "minecraft:random_selector",
+            "features": [
+                {
+                    "feature": "teyvat:baobab_big",
+                    "chance": 0.5
+                },
+                {
+                    "feature": "teyvat:baobab_small",
+                    "chance": 0.5
+                }
+            ],
+            "default": "teyvat:baobab_small"
+        },
+        "placement": []
+    },
+    "xz_spread": 35,
+    "tries": 24
+}

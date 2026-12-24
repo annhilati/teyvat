@@ -27,5 +27,6 @@
         "visual/sky_light_color": "#ffffff"
     },
     "has_fixed_time": true,
+    "has_ender_dragon_fight": false,
     "skybox": "overworld"
 }

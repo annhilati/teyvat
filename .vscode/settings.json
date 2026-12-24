@@ -9,13 +9,15 @@
         ".vscode": true,
         ".beet_cache": true,
         "__pycache__": true,
-        "terrain/__pycache__": true
+        "terrain/__pycache__": true,
+        "terrain/landscapes/__pycache__": true
     },
     "hide-files.files": [
         ".vscode",
         ".beet_cache",
         "__pycache__",
-        "terrain/__pycache__"
+        "terrain/__pycache__",
+        "terrain/landscapes/__pycache__"
     ],
     "python-envs.defaultEnvManager": "ms-python.python:system"
 }

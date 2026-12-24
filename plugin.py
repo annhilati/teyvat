@@ -3,9 +3,9 @@ from beet.contrib.worldgen import WorldgenNoiseSettings, Dimension
 import yaml
 import rhombus
 
-from terrain.natlan import FINAL_DENSITY as natlan_terrain
-from terrain.plane_of_euthymia import FINAL_DENSITY as plane_of_euthymia_terrain
-from terrain.primordial_sea import FINAL_DENSITY as primordial_sea_terrain
+from terrain.landscapes.natlan import FINAL_DENSITY as natlan_terrain
+from terrain.landscapes.plane_of_euthymia import FINAL_DENSITY as plane_of_euthymia_terrain
+from terrain.landscapes.primordial_sea import FINAL_DENSITY as primordial_sea_terrain
 
 def beet_default(ctx: Context):
     data = ctx.data

@@ -8,7 +8,7 @@
                     "to_place": {
                         "type": "minecraft:simple_state_provider",
                         "state": {
-                            "Name": "minecraft:torchflower"
+                            "id": "minecraft:cornflower"
                         }
                     }
                 }
@@ -37,8 +37,8 @@
                 }
             ]
         },
-        "tries": 48,
-        "xz_spread": 4,
+        "tries": 124,
+        "xz_spread": 5,
         "y_spread": 3
     }
 }

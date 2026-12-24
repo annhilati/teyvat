@@ -27,7 +27,6 @@
         "minecraft:cave_extra_underground",
         "minecraft:canyon"
     ],
-    "spawn_costs": {},
     "spawners": {
         "creature": [
             {

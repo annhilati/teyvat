@@ -10,25 +10,42 @@ def glacier_pattern():
     [Reference Image](https://x.com/AppleNButter/status/2082441891921166491)
     """
 
-    quality_scale = 64
-    quality_noise = Noise(-pymath.log2(quality_scale), [1])
+    quality_noise = Noise(-6, [1]).sample(xz_scale=1.4)
 
-    cell_scale = 16
-    cell_value = noises.cellular_noise(scale=cell_scale, mode="value", cell_value_mask=quality_noise.sample(), key="glacier")
+    cell_scale = 18
+    cell_quality = noises.cellular_noise(
+        scale=cell_scale,
+        jitter=0.8,
+        mode="value",
+        cell_value_mask=quality_noise,
+        key="glacier"
+    )
 
-    cell_missing_threshold = -0.3
-    if cell_value < cell_missing_threshold:
+    cell_missing_threshold = -0.40
+    if cell_quality < cell_missing_threshold: # TODO: If this could be done without a cell value noise it would massively save performance
         return Density(0)
-
-    erosion = spline(cell_value, [
-        (cell_missing_threshold, 1/8 * cell_scale, 1),
-        (0.8, 0, 0)
-    ])
-    # Number of blocks, that the cell is smaller at the edge
-
-    edge_distance = noises.cellular_noise(scale=cell_scale, mode="edge_distance", key="glacier")
-
-    if edge_distance > erosion:
-        return Density(1)
+    
     else:
-        return Density(0)
+        erosion = spline(quality_noise, [
+            (cell_missing_threshold, 1/9 * cell_scale, 0),
+            (0.45,                   0,               -1)
+        ])
+        # Number of blocks, that the cell should be smaller at the edge
+
+        edge_distance = noises.cellular_noise(
+            scale=cell_scale, 
+            jitter=0.8,
+            mode="fast_edge_distance",
+            normalize=False,
+            key="glacier"
+        )
+
+        if edge_distance > erosion:
+            return Density(1)
+        else:
+            return Density(0)
+
+
+if __name__ == "__main__":
+    # print(glacier_pattern().info())
+    preview.serve(glacier_pattern().named("main"), watch_path=__file__)

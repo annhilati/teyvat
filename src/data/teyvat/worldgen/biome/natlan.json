@@ -33,7 +33,6 @@
         "minecraft:cave_extra_underground",
         "teyvat:natlan_crevice"
     ],
-    "spawn_costs": {},
     "spawners": {
         "creature": [
             {
